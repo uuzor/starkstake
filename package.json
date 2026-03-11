@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@aztec/bb.js": "^3.0.0-nightly.20251104",
+    "garaga": "^1.0.1"
+  }
+}

@@ -1,0 +1,56 @@
+# Stark-Stakes FC — Tactics Proof Input Example v2
+#
+# This file shows how a club owner fills in their private tactics.
+# The Noir circuit will:
+#   1. Validate all fields are in range
+#   2. Compute tactics_hash = Poseidon(tactic, aggression, pressing, morale, strategy)
+#   3. Generate a ZK proof
+#
+# The club owner submits ONLY { tactics_hash, proof } to Starknet.
+# The actual tactic/aggression/pressing/morale/strategy are NEVER revealed.
+#
+# Formation is PUBLIC and submitted separately in request_match / accept_match.
+# It does NOT appear in this proof.
+#
+# Tactic choices:
+#   0 = Attack
+#   1 = Defense
+#   2 = Counter
+#   3 = Possession
+#   4 = Parking
+#
+# Aggression choices:
+#   0 = Caution
+#   1 = Normal
+#   2 = Aggressive
+#   3 = AllOut
+#
+# Pressing choices:
+#   0 = Low
+#   1 = Medium
+#   2 = High
+#   3 = FullCourt
+#
+# Morale choices:
+#   0 = Low
+#   1 = Normal
+#   2 = High
+#   3 = Euphoric
+#
+# Strategy choices:
+#   0 = RouteOne
+#   1 = TikiTaka
+#   2 = Counter
+#   3 = Parking
+
+# Private inputs (kept secret by the prover)
+tactic = "0"       # Attack
+aggression = "1"   # Normal
+pressing = "2"     # High
+morale = "2"       # High
+strategy = "1"     # TikiTaka
+
+# Public output (submitted on-chain with the proof)
+# This is computed by the circuit — do not set manually.
+# Run `nargo prove` to generate the proof and get the actual hash.
+tactics_hash = "930"   # Will be computed by the circuit
