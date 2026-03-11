@@ -3,3 +3,10 @@ target
 snfoundry_trace/
 coverage/
 profile/
+node_modules/
+snfoundry_cache/
+snfoundry_trace/
+coverage/
+profile/    
+
+.env
